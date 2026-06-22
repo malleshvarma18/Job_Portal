@@ -6,10 +6,11 @@ import asyncHandler from "express-async-handler";
 
 // ================= REGISTER =================
 export const register = asyncHandler(async (req, res) => {
-  const { name, email, password } = req.body;
+  console.log(req.body);
+  const { username, email, password, role } = req.body;
 
   // Check missing fields
-  if (!name || !email || !password) {
+  if (!username || !email || !password || !role) {
     return res.json({
       success: false,
       message: "All fields are required",
@@ -34,7 +35,7 @@ export const register = asyncHandler(async (req, res) => {
 
     // Create user
     const user = await usermodel.create({
-      name,
+      name:username,
       email: email.toLowerCase(),
       password: hashedPassword,
     });
@@ -56,8 +57,10 @@ export const register = asyncHandler(async (req, res) => {
     await sendEmail({
       to: email,
       subject: "Welcome to Varworld!",
-      text: `Hello ${name}, welcome to Varworld!`,
+      text: `Hello ${username}, welcome to Varworld!`,
     });
+
+    console.log(user)
 
     return res.json({
       success: true,
@@ -70,6 +73,7 @@ export const register = asyncHandler(async (req, res) => {
       },
     });
   } catch (error) {
+    console.log(error)
     return res.json({
       success: false,
       message: error.message,

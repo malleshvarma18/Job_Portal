@@ -1,12 +1,13 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef,useEffect } from "react";
 import { RxAvatar } from "react-icons/rx";
+import { FaUserEdit } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 
 const ProfileForm = () => {
   const navigate = useNavigate();
   const fileInputRef = useRef(null);
-
+  // const user = JSON.parse(localStorage.getItem("user"));
   const [formData, setFormData] = useState({
     Username: "",
     Email: "",
@@ -21,7 +22,37 @@ const ProfileForm = () => {
   const [preview, setPreview] = useState(null);
   const [resume, setResume] = useState(null);
   const [certification, setCertification] = useState(null);
+  const [isEditing, setIsEditing] = useState(false);
 
+  useEffect(() => {
+    const fetchProfile = async () => {
+      try {
+        const user = JSON.parse(localStorage.getItem("user"));
+
+        const res = await axios.get(
+          `http://localhost:3000/api/profile/${user._id}`,
+        );
+
+        const profile = res.data.profile;
+
+        setFormData({
+          Username: profile.BasicInfo.Username,
+          Email: profile.BasicInfo.Email,
+          MobileNo: profile.BasicInfo.MobileNo,
+          Date_of_birth: profile.BasicInfo.Date_of_birth,
+          Gender: profile.BasicInfo.Gender,
+          Academic_Background: profile.Education.Academic_Background,
+          Skills: profile.Education.Skills.join(", "),
+        });
+
+        setPreview(profile.BasicInfo.ProfilePic?.url);
+      } catch (error) {
+        console.log(error);
+      }
+    };
+
+    fetchProfile();
+  }, []);
   const changeHandler = (e) => {
     setFormData({
       ...formData,
@@ -33,8 +64,9 @@ const ProfileForm = () => {
     e.preventDefault();
 
     try {
+      const user = JSON.parse(localStorage.getItem("user"));
       const data = new FormData();
-
+      data.append("userId", user._id);
       data.append("Username", formData.Username);
       data.append("Email", formData.Email);
       data.append("MobileNo", formData.MobileNo);
@@ -54,20 +86,34 @@ const ProfileForm = () => {
       if (certification) {
         data.append("certification", certification);
       }
-
-      const res = await axios.post(
+      let res;
+       if (isEditing) {
+      res = await axios.put(
+        `http://localhost:3000/api/profile/update/${user._id}`,
+        data,
+        {
+          headers: {
+            "Content-Type": "multipart/form-data",
+          },
+        }
+      )}
+      else {
+      res = await axios.post(
         "http://localhost:3000/api/profile/create",
         data,
         {
           headers: {
             "Content-Type": "multipart/form-data",
           },
-        },
+        }
       );
+
+      alert("Profile Created Successfully");
+    }
 
       console.log(res.data);
 
-      alert("Profile Created Successfully");
+      
 
       navigate("/jobs");
     } catch (error) {
@@ -213,7 +259,16 @@ const ProfileForm = () => {
         </div>
 
         <button className="submit-btn" type="submit">
-          Create Profile
+          {isEditing ? "Update Profile" : "Create Profile"}
+        </button>
+
+        <button
+          className="edit-btn"
+          type="button"
+          onClick={() => setIsEditing(true)}
+        >
+          <FaUserEdit className="profile-edit" />
+          Edit Profile
         </button>
       </form>
     </div>

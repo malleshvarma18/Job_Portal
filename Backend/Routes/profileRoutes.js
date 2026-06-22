@@ -1,5 +1,10 @@
 import express from "express";
-import { createProfile } from "../jobControllers/profileControllers.js";
+import {
+  createProfile,
+  updateProfile,
+  getProfile,
+} from "../jobControllers/profileControllers.js";
+
 import upload from "../middleware/upload.js";
 
 const router = express.Router();
@@ -13,5 +18,9 @@ router.post(
   ]),
   createProfile,
 );
+
+router.get("/:userId", getProfile);
+
+router.put("/update/:userId", updateProfile);
 
 export default router;

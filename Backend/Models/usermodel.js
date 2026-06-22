@@ -10,6 +10,7 @@ const userSchema = new mongoose.Schema(
       type: String,
       required: true,
       unique: true,
+      index: true,
     },
     password: {
       type: String,
@@ -20,26 +21,26 @@ const userSchema = new mongoose.Schema(
       enum: ["jobseeker", "recruiter"],
       default: "jobseeker",
     },
-    verifyOtp:{
-      type:String,
-      default:''
+    verifyOtp: {
+      type: String,
+      default: "",
     },
-    verifyOtpExpireAt:{
-      type:Number,
-      default:0
+    verifyOtpExpireAt: {
+      type: Number,
+      default: 0,
     },
-    isAccountVerified:{
-      type:String,
-      default:false
+    isAccountVerified: {
+      type: String,
+      default: false,
     },
-    resetOtp:{
-      type:String,
-      default:''
+    resetOtp: {
+      type: String,
+      default: "",
     },
-    resetOtpExpireAt:{
-      type:Number,
-      default:0
-    }
+    resetOtpExpireAt: {
+      type: Number,
+      default: 0,
+    },
   },
   { timestamps: true },
 );

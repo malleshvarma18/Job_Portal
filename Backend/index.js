@@ -7,6 +7,7 @@ import authRouter from "./Routes/authRoutes.js";
 import userRouter from "./Routes/userRoutes.js";
 import jobRoutes from './Routes/jobRoutes.js';
 import profileRoutes from "./Routes/profileRoutes.js";
+import recruiterProfileRoutes from './Routes/recruiterProfileRoutes.js'
 const app = express();
 
 // middlewares
@@ -27,6 +28,7 @@ app.use("/api/auth", authRouter);
 app.use("/api/user", userRouter);
 app.use("/api/jobs",jobRoutes);
 app.use("/api/profile", profileRoutes);
+app.use("/api/recruiter",recruiterProfileRoutes)
 app.use((err, req, res, nxt) => {
   console.log(err);
   return res.status(500).json({

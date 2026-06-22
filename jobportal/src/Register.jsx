@@ -23,10 +23,17 @@ const Register = () => {
       );
 
       toast.success("Registration Successful!");
+      // console.log(res.data.user.role)
+      // console.log(res.role)
+      console.log("Response:", res.data);
+      console.log("Selected Role:", data.role);
 
-      setTimeout(() => {
+      if (data.role === "jobseeker") {
         navigate("/login");
-      }, 1000);
+      } else if (data.role === "recruiter") {
+        navigate("/recruiterprofile");
+      }
+      // }, 1000);
     } catch (error) {
       toast.error(error.response?.data?.message || "Registration Failed");
     }

@@ -520,3 +520,141 @@ button:hover {
 .profile-image:hover {
   transform: scale(1.05);
 }
+.recruiter-container {
+  min-height: 100vh;
+  background-color: #f4f6f9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+.recruiter-card {
+  width: 100%;
+  max-width: 800px;
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.recruiter-title {
+  text-align: center;
+  color: #2563eb;
+  margin-bottom: 25px;
+  font-size: 2rem;
+}
+
+.recruiter-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-row {
+  display: flex;
+  gap: 20px;
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+.form-group label {
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #333;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  transition: 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 5px rgba(37, 99, 235, 0.3);
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.submit-btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 14px;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.submit-btn:hover {
+  background: #1d4ed8;
+}
+
+.logo-preview {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid #ddd;
+  margin-top: 10px;
+}
+
+@media (max-width: 768px) {
+  .form-row {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .recruiter-card {
+    padding: 20px;
+  }
+
+  .recruiter-title {
+    font-size: 1.7rem;
+  }
+}
+.recruitericons{
+   font-size: 120px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  position: relative;
+  margin-left: 330px;
+}
+.recruitericons:hover{
+  transform:scale(1.03);
+}
+.edit-btn{
+   background: #2563eb;
+  color: white;
+  border: none;
+  padding-top: 14px;
+  margin-top:10px;
+  font-size: 16px;
+  border-radius: 8px;
+  
+  cursor: pointer;
+  transition: 0.3s;
+}
+.profile-edit{
+  font-size: 25px;
+  margin-right:10px;
+  
+}
